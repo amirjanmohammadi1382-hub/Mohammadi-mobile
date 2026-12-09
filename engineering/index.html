@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a32"><meta name="description" content="Mohammadi Mobile Engineering - آموزش و دستیار ترمیم موبایل">
+<meta name="theme-color" content="#071a32"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="Mohammadi Mobile Engineering - آموزش و دستیار ترمیم موبایل">
 <title>Mohammadi Mobile Engineering</title>
 <style>
 :root{--navy:#071a32;--blue:#123b68;--gold:#e8bd62;--paper:#f3f6fb;--ink:#14243a;--muted:#66758a}
@@ -36,7 +36,7 @@ footer{text-align:center;color:#718096;font-size:10px;padding:25px}
 <h2 class="section-title">بخش‌های آموزشی و انجنیری</h2>
 <div class="grid">
 <button class="tile" onclick="showPanel('models')"><span class="emoji">📱</span><b>جستجوی مدل موبایل</b><small>جستجوی برند و مدل دستگاه</small></button>
-<button class="tile" onclick="showPanel('learn')"><span class="emoji">📚</span><b>آموزش از صفر</b><small>مبانی برق، قطعات و نقشه‌خوانی</small></button>
+<button class="tile" onclick="showPanel('parts')"><span class="emoji">🧩</span><b>کتابخانه قطعات</b><small>وظیفه و تست قطعات مهم</small></button><button class="tile" onclick="showPanel('diagnosis')"><span class="emoji">🩺</span><b>راهنمای عیب‌یابی</b><small>مراحل تشخیص عیب‌های رایج</small></button><button class="tile" onclick="showPanel('learn')"><span class="emoji">📚</span><b>آموزش از صفر</b><small>مبانی برق، قطعات و نقشه‌خوانی</small></button>
 <button class="tile" onclick="showPanel('calculator')"><span class="emoji">🧮</span><b>ماشین‌حساب انجنیری</b><small>قانون اهم و محاسبه مقاومت</small></button>
 <button class="tile" onclick="showPanel('records')"><span class="emoji">🗂️</span><b>یادداشت تعمیرات</b><small>ثبت عیب و نتیجهٔ ترمیم</small></button>
 </div></div>
@@ -49,7 +49,7 @@ footer{text-align:center;color:#718096;font-size:10px;padding:25px}
 <p class="note">برای تحلیل عکس، فعلاً عکس در همین صفحه انتخاب می‌شود اما به مدل تصویری ارسال نمی‌گردد؛ متن علایم را هم بنویس. قبل از کار روی برد، باتری را جدا کن و از اتصال کوتاه ناخواسته جلوگیری کن.</p>
 </section>
 <section id="models" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>جستجوی مدل موبایل</h2><input id="modelQuery" placeholder="نام برند یا مدل، مثلاً Samsung A31"><button class="btn" onclick="searchModel()">جستجو</button><div id="modelResult" class="answer">نام مدل را وارد کن. معلومات مدل‌های خاص به مرور تکمیل می‌شود.</div></section>
-<section id="learn" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>آموزش از صفر</h2><select id="lesson" onchange="showLesson()"><option value="ohm">قانون اهم</option><option value="resistor">مقاومت</option><option value="capacitor">خازن</option><option value="diode">دیود</option><option value="short">تشخیص اتصال کوتاه</option></select><div id="lessonText" class="answer"></div></section>
+<section id="parts" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>کتابخانه قطعات</h2><select id="partSelect" onchange="showPart()"><option value="resistor">مقاومت</option><option value="capacitor">خازن</option><option value="coil">سلف</option><option value="diode">دیود</option><option value="pmic">آی‌سی تغذیه</option><option value="connector">کانکتور</option><option value="mic">میکروفون</option><option value="speaker">بلندگو</option></select><div id="partText" class="answer"></div><p class="note">مقادیر ولتاژ و مسیرها میان مدل‌ها فرق دارد؛ با شماتیک و اندازه‌گیری واقعی تأیید کن.</p></section><section id="diagnosis" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>راهنمای عیب‌یابی</h2><select id="faultSelect" onchange="showFault()"><option value="power">روشن نمی‌شود</option><option value="charge">شارژ نمی‌گیرد</option><option value="short">شورت دارد</option><option value="sound">صدا یا میکروفون</option><option value="network">شبکه ندارد</option></select><div id="faultText" class="answer"></div></section><section id="learn" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>آموزش از صفر</h2><select id="lesson" onchange="showLesson()"><option value="ohm">قانون اهم</option><option value="resistor">مقاومت</option><option value="capacitor">خازن</option><option value="diode">دیود</option><option value="short">تشخیص اتصال کوتاه</option></select><div id="lessonText" class="answer"></div></section>
 <section id="calculator" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>ماشین‌حساب قانون اهم</h2><label>ولتاژ (ولت)</label><input id="voltage" type="number" step="any" placeholder="مثلاً 5"><label>مقاومت (اهم)</label><input id="resistance" type="number" step="any" placeholder="مثلاً 100"><button class="btn" onclick="calculate()">محاسبه جریان</button><div id="calcResult" class="answer">جریان = ولتاژ ÷ مقاومت</div></section>
 <section id="records" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>یادداشت تعمیرات</h2><label>مدل موبایل</label><input id="recordModel" placeholder="مدل دستگاه"><label>عیب و کار انجام‌شده</label><textarea id="recordIssue" placeholder="شرح عیب، تست‌ها و نتیجه"></textarea><button class="btn" onclick="saveRecord()">ذخیره یادداشت</button><div id="recordList" class="answer"></div></section>
 </main><footer>Mohammadi Mobile Engineering · ابزار آموزشی است؛ مقادیر و مسیرهای برد را با نقشه و اندازه‌گیری واقعی تأیید کن.</footer>
@@ -58,7 +58,7 @@ const WORKER='https://old-credit-ddcf.amirjanmohammadi1382.workers.dev';
 let mode='hardware',history=[];
 const prompts={hardware:'تو دستیار تخصصی سخت‌افزار موبایل هستی. به دری افغانستان پاسخ بده. عیب‌یابی برد را مرحله‌به‌مرحله انجام بده؛ تست‌های لازم با مولتی‌متر، ولتاژ، مقاومت، جریان‌کشی، شورت، قطعات و جامپر را توضیح بده. هرگز پین یا مسیر نامعلوم را حدس قطعی نزن؛ مدل دقیق و اندازه‌گیری را بخواه. نکات ایمنی را یادآوری کن.',software:'تو دستیار تخصصی نرم‌افزار موبایل هستی. به دری افغانستان پاسخ بده. درباره بوت، فلش، فریمور، ریکاوری، قفل و مشکلات سیستم مرحله‌به‌مرحله راهنمایی بده. مدل دقیق و کد منطقه/نسخه را بپرس؛ خطر پاک‌شدن اطلاعات و قفل FRP را پیش از اقدام توضیح بده و فقط راه‌های قانونی مالک دستگاه را پیشنهاد کن.'};
 function openAssistant(m){mode=m;history=[];document.getElementById('assistantTitle').textContent=m==='hardware'?'🔧 دستیار هوشمند سخت‌افزار':'💻 دستیار هوشمند نرم‌افزار';document.getElementById('chatlog').innerHTML='';showPanel('assistant')}
-function showPanel(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='learn')showLesson();if(id==='records')renderRecords()}
+function showPanel(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='learn')showLesson();if(id==='parts')showPart();if(id==='diagnosis')showFault();if(id==='records')renderRecords()}
 function goHome(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block'}
 function addBubble(t,c){const d=document.createElement('div');d.className='bubble '+c;d.textContent=t;document.getElementById('chatlog').appendChild(d);d.scrollIntoView({block:'end'})}
 async function sendQuestion(){const box=document.getElementById('question'),q=box.value.trim();if(!q)return;const btn=document.getElementById('sendBtn');box.value='';addBubble(q,'user');history.push({role:'user',content:(history.length===0?prompts[mode]+'\n\nپرسش کاربر: ':'')+q});btn.disabled=true;btn.textContent='در حال پاسخ...';try{const res=await fetch(WORKER+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({persona:'mobile',messages:history.slice(-8)})});const data=await res.json();if(!res.ok)throw new Error(data.error||'خطا در اتصال');history.push({role:'assistant',content:data.reply});addBubble(data.reply,'bot')}catch(e){addBubble('اتصال برقرار نشد: '+e.message+'\nلطفاً اینترنت، تنظیم Workers AI و مجازبودن دامنه را بررسی کن.','bot')}finally{btn.disabled=false;btn.textContent='ارسال پرسش'}}
@@ -69,4 +69,25 @@ function showLesson(){document.getElementById('lessonText').textContent=lessons[
 function calculate(){const v=Number(document.getElementById('voltage').value),r=Number(document.getElementById('resistance').value);document.getElementById('calcResult').textContent=(!Number.isFinite(v)||!Number.isFinite(r)||r<=0)?'ولتاژ و مقاومت معتبر وارد کن.': 'جریان: '+(v/r).toPrecision(5)+' آمپر ('+(v/r*1000).toPrecision(5)+' میلی‌آمپر)'}
 function saveRecord(){const m=document.getElementById('recordModel').value.trim(),i=document.getElementById('recordIssue').value.trim();if(!m||!i)return alert('مدل و شرح تعمیر را بنویس.');const a=JSON.parse(localStorage.getItem('mme-records')||'[]');a.unshift({m,i,d:new Date().toLocaleDateString('fa-AF')});localStorage.setItem('mme-records',JSON.stringify(a));document.getElementById('recordModel').value='';document.getElementById('recordIssue').value='';renderRecords()}
 function renderRecords(){const a=JSON.parse(localStorage.getItem('mme-records')||'[]');document.getElementById('recordList').textContent=a.length?a.map(x=>x.d+' | '+x.m+'\n'+x.i).join('\n\n'):'هنوز یادداشتی ثبت نشده است.'}
+
+const partData={
+resistor:'مقاومت: محدودکردن جریان و تقسیم ولتاژ. تست با مولتی‌متر روی Ω و در حالت خاموش؛ برای مقدار دقیق گاهی یک پایه باید از مدار جدا شود.',
+capacitor:'خازن: ذخیره بار و صاف‌کردن ولتاژ. در حالت خاموش شورت/نشتی را بررسی کن؛ ظرفیت با فاراد سنجیده می‌شود.',
+coil:'سلف: ذخیره انرژی مغناطیسی و فیلتر/مبدل تغذیه. پیوستگی سیم‌پیچ و اتصال ناخواسته به زمین را طبق نقشه بررسی کن.',
+diode:'دیود: عبور جریان عمدتاً در یک جهت. از حالت Diode مولتی‌متر در دو جهت استفاده و با نقشه یا برد سالم مقایسه کن.',
+pmic:'آی‌سی تغذیه: تولید و مدیریت ریل‌های ولتاژ. ورودی، خروجی، سیگنال فعال‌سازی و شورت ریل‌ها را پیش از تعویض بررسی کن.',
+connector:'کانکتور: پین خمیده، خوردگی، ترک لحیم و پد کنده‌شده را با ذره‌بین بررسی کن؛ پیوستگی را فقط با برق قطع بسنج.',
+mic:'میکروفون: سوراخ، توری، فلت، تغذیه و مسیر صوت را بررسی کن؛ ضبط صدا را با قطعه سالم مقایسه کن.',
+speaker:'بلندگو: توری، کانتکت، فلت و مسیر آمپلی‌فایر را بررسی کن؛ ولتاژ نامناسب مستقیم وارد نکن.'
+};
+function showPart(){document.getElementById('partText').textContent=partData[document.getElementById('partSelect').value]}
+const faultData={
+power:'۱) باتری و کانکتور را بررسی کن. ۲) جریان‌کشی را با منبع تغذیه محدودشده مشاهده کن. ۳) شورت ریل‌ها را با برق قطع بسنج. ۴) کلید پاور و سپس ریل‌های تغذیه را طبق شماتیک بررسی کن.',
+charge:'۱) کابل و آداپتور سالم. ۲) پورت و کانکتور. ۳) ولتاژ ورودی و فیوز/فیلتر مسیر طبق نقشه. ۴) شورت ریل شارژ با برق قطع. ۵) آی‌سی شارژ را پس از بررسی مسیرها بررسی کن.',
+short:'باتری و شارژر را جدا کن. مقاومت به زمین ریل‌ها را با نقشه مقایسه کن. تزریق ولتاژ فقط با مقدار مجاز همان ریل و محدودیت جریان انجام شود؛ هرگز ولتاژ تصادفی تزریق نکن.',
+sound:'با هدفون و قطعه سالم مقایسه کن؛ توری، فلت و کانتکت را بررسی کن؛ میکروفون را با ضبط صدا تست کن؛ مسیر تغذیه و سیگنال را طبق شماتیک دنبال کن.',
+network:'سیم‌کارت سالم و تنظیمات را بررسی کن؛ IMEI و Baseband را فقط از تنظیمات قانونی دستگاه ببین؛ کانکتور آنتن و کابل کواکسیال و سپس مسیر RF را طبق نقشه بررسی کن.'
+};
+function showFault(){document.getElementById('faultText').textContent=faultData[document.getElementById('faultSelect').value]}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script></body></html>
