@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a32"><meta name="description" content="Mohammadi Mobile Engineering - آموزش و دستیار ترمیم موبایل">
+<title>Mohammadi Mobile Engineering</title>
+<style>
+:root{--navy:#071a32;--blue:#123b68;--gold:#e8bd62;--paper:#f3f6fb;--ink:#14243a;--muted:#66758a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(130deg,#06152a,#123b68);color:#fff;padding:25px 18px 22px;border-radius:0 0 26px 26px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#f3d88e,#bd8731);display:grid;place-items:center;color:#081a31;font-size:28px;font-weight:bold}
+h1{font-size:19px;margin:0;color:#f4d58f}header p{margin:7px 0 0;color:#d5e0ed;font-size:12px}
+main{max-width:850px;margin:auto;padding:16px}.status{font-size:11px;color:#dbe7f4;margin-top:15px}
+.section-title{font-size:16px;margin:22px 2px 12px;color:#102d4e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{border:1px solid #e0e7f0;border-radius:18px;background:#fff;padding:16px;text-align:right;box-shadow:0 5px 18px #102d4e0c;cursor:pointer;color:var(--ink)}
+.tile .emoji{font-size:27px;display:block;margin-bottom:9px}.tile b{font-size:13px}.tile small{display:block;color:var(--muted);font-size:10px;line-height:1.8;margin-top:5px}
+.panel{display:none;background:#fff;border:1px solid #e0e7f0;border-radius:20px;padding:16px;margin-top:15px;box-shadow:0 8px 24px #102d4e0c}.panel.active{display:block}
+h2{font-size:16px;color:#123b68;margin:0 0 12px}label{font-size:12px;font-weight:bold;color:#42536a}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #d8e1ed;border-radius:12px;background:#f8fafd;font:13px Tahoma;color:#14243a}
+textarea{min-height:105px;resize:vertical}.btn{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(120deg,#123b68,#1c5a91);color:white;font-weight:bold;font-family:Tahoma;cursor:pointer}.btn.gold{background:linear-gradient(120deg,#bd8731,#edcc7e);color:#15243a}.btn.light{background:#eaf0f8;color:#123b68}.btn:disabled{opacity:.55}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}.answer{white-space:pre-wrap;line-height:2;font-size:13px;background:#f2f6fb;border-radius:14px;padding:13px;margin-top:12px;min-height:40px}
+.note{font-size:11px;color:var(--muted);line-height:1.9}.back{margin-bottom:12px}.chatlog{max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:9px}.bubble{padding:11px 13px;border-radius:14px;font-size:12px;line-height:1.9;white-space:pre-wrap}.user{background:#e5effa;align-self:flex-start;max-width:90%}.bot{background:#f4f1e8;align-self:stretch}
+footer{text-align:center;color:#718096;font-size:10px;padding:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">MM</div><div><h1>Mohammadi Mobile Engineering</h1><p>مرکز آموزش و عیب‌یابی انجنیری موبایل</p></div></div><div class="status">نسخهٔ آغازین مستقل | دری و فارسی</div></header>
+<main>
+<div id="home">
+<h2 class="section-title">دستیارهای هوشمند</h2>
+<div class="grid">
+<button class="tile" onclick="openAssistant('hardware')"><span class="emoji">🔧</span><b>دستیار سخت‌افزار</b><small>عیب‌یابی برد، شورت، ولتاژ، قطعات و جامپر</small></button>
+<button class="tile" onclick="openAssistant('software')"><span class="emoji">💻</span><b>دستیار نرم‌افزار</b><small>بوت، فلش، فریمور، قفل و مشکلات سیستم</small></button>
+</div>
+<h2 class="section-title">بخش‌های آموزشی و انجنیری</h2>
+<div class="grid">
+<button class="tile" onclick="showPanel('models')"><span class="emoji">📱</span><b>جستجوی مدل موبایل</b><small>جستجوی برند و مدل دستگاه</small></button>
+<button class="tile" onclick="showPanel('learn')"><span class="emoji">📚</span><b>آموزش از صفر</b><small>مبانی برق، قطعات و نقشه‌خوانی</small></button>
+<button class="tile" onclick="showPanel('calculator')"><span class="emoji">🧮</span><b>ماشین‌حساب انجنیری</b><small>قانون اهم و محاسبه مقاومت</small></button>
+<button class="tile" onclick="showPanel('records')"><span class="emoji">🗂️</span><b>یادداشت تعمیرات</b><small>ثبت عیب و نتیجهٔ ترمیم</small></button>
+</div></div>
+<section id="assistant" class="panel">
+<button class="btn light back" onclick="goHome()">← برگشت</button><h2 id="assistantTitle">دستیار</h2>
+<div id="chatlog" class="chatlog"></div>
+<label>شرح مشکل یا پرسش</label><textarea id="question" placeholder="مثلاً گوشی شارژ نمی‌گیرد، جریان‌کشی دارد..."></textarea>
+<label>عکس برد یا قطعه (اختیاری)</label><input id="photo" type="file" accept="image/*">
+<div class="row"><button class="btn" id="sendBtn" onclick="sendQuestion()">ارسال پرسش</button><button class="btn light" onclick="clearChat()">گفتگوی تازه</button></div>
+<p class="note">برای تحلیل عکس، فعلاً عکس در همین صفحه انتخاب می‌شود اما به مدل تصویری ارسال نمی‌گردد؛ متن علایم را هم بنویس. قبل از کار روی برد، باتری را جدا کن و از اتصال کوتاه ناخواسته جلوگیری کن.</p>
+</section>
+<section id="models" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>جستجوی مدل موبایل</h2><input id="modelQuery" placeholder="نام برند یا مدل، مثلاً Samsung A31"><button class="btn" onclick="searchModel()">جستجو</button><div id="modelResult" class="answer">نام مدل را وارد کن. معلومات مدل‌های خاص به مرور تکمیل می‌شود.</div></section>
+<section id="learn" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>آموزش از صفر</h2><select id="lesson" onchange="showLesson()"><option value="ohm">قانون اهم</option><option value="resistor">مقاومت</option><option value="capacitor">خازن</option><option value="diode">دیود</option><option value="short">تشخیص اتصال کوتاه</option></select><div id="lessonText" class="answer"></div></section>
+<section id="calculator" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>ماشین‌حساب قانون اهم</h2><label>ولتاژ (ولت)</label><input id="voltage" type="number" step="any" placeholder="مثلاً 5"><label>مقاومت (اهم)</label><input id="resistance" type="number" step="any" placeholder="مثلاً 100"><button class="btn" onclick="calculate()">محاسبه جریان</button><div id="calcResult" class="answer">جریان = ولتاژ ÷ مقاومت</div></section>
+<section id="records" class="panel"><button class="btn light back" onclick="goHome()">← برگشت</button><h2>یادداشت تعمیرات</h2><label>مدل موبایل</label><input id="recordModel" placeholder="مدل دستگاه"><label>عیب و کار انجام‌شده</label><textarea id="recordIssue" placeholder="شرح عیب، تست‌ها و نتیجه"></textarea><button class="btn" onclick="saveRecord()">ذخیره یادداشت</button><div id="recordList" class="answer"></div></section>
+</main><footer>Mohammadi Mobile Engineering · ابزار آموزشی است؛ مقادیر و مسیرهای برد را با نقشه و اندازه‌گیری واقعی تأیید کن.</footer>
+<script>
+const WORKER='https://old-credit-ddcf.amirjanmohammadi1382.workers.dev';
+let mode='hardware',history=[];
+const prompts={hardware:'تو دستیار تخصصی سخت‌افزار موبایل هستی. به دری افغانستان پاسخ بده. عیب‌یابی برد را مرحله‌به‌مرحله انجام بده؛ تست‌های لازم با مولتی‌متر، ولتاژ، مقاومت، جریان‌کشی، شورت، قطعات و جامپر را توضیح بده. هرگز پین یا مسیر نامعلوم را حدس قطعی نزن؛ مدل دقیق و اندازه‌گیری را بخواه. نکات ایمنی را یادآوری کن.',software:'تو دستیار تخصصی نرم‌افزار موبایل هستی. به دری افغانستان پاسخ بده. درباره بوت، فلش، فریمور، ریکاوری، قفل و مشکلات سیستم مرحله‌به‌مرحله راهنمایی بده. مدل دقیق و کد منطقه/نسخه را بپرس؛ خطر پاک‌شدن اطلاعات و قفل FRP را پیش از اقدام توضیح بده و فقط راه‌های قانونی مالک دستگاه را پیشنهاد کن.'};
+function openAssistant(m){mode=m;history=[];document.getElementById('assistantTitle').textContent=m==='hardware'?'🔧 دستیار هوشمند سخت‌افزار':'💻 دستیار هوشمند نرم‌افزار';document.getElementById('chatlog').innerHTML='';showPanel('assistant')}
+function showPanel(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='learn')showLesson();if(id==='records')renderRecords()}
+function goHome(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block'}
+function addBubble(t,c){const d=document.createElement('div');d.className='bubble '+c;d.textContent=t;document.getElementById('chatlog').appendChild(d);d.scrollIntoView({block:'end'})}
+async function sendQuestion(){const box=document.getElementById('question'),q=box.value.trim();if(!q)return;const btn=document.getElementById('sendBtn');box.value='';addBubble(q,'user');history.push({role:'user',content:(history.length===0?prompts[mode]+'\n\nپرسش کاربر: ':'')+q});btn.disabled=true;btn.textContent='در حال پاسخ...';try{const res=await fetch(WORKER+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({persona:'mobile',messages:history.slice(-8)})});const data=await res.json();if(!res.ok)throw new Error(data.error||'خطا در اتصال');history.push({role:'assistant',content:data.reply});addBubble(data.reply,'bot')}catch(e){addBubble('اتصال برقرار نشد: '+e.message+'\nلطفاً اینترنت، تنظیم Workers AI و مجازبودن دامنه را بررسی کن.','bot')}finally{btn.disabled=false;btn.textContent='ارسال پرسش'}}
+function clearChat(){history=[];document.getElementById('chatlog').innerHTML=''}
+function searchModel(){const q=document.getElementById('modelQuery').value.trim();document.getElementById('modelResult').textContent=q?'مدل جستجو شده: '+q+'\nبرای مشخصات دقیق، عکس برد یا شماره مدل کامل (مانند SM-A315F) را به دستیار سخت‌افزار بفرست. بانک مدل‌ها در نسخه‌های بعدی تکمیل می‌شود.':'نام مدل را وارد کن.'}
+const lessons={ohm:'قانون اهم: جریان (آمپر) = ولتاژ (ولت) ÷ مقاومت (اهم). مثال: ۵ ولت ÷ ۱۰۰ اهم = ۰٫۰۵ آمپر. هنگام اندازه‌گیری مقاومت، برق دستگاه باید قطع باشد.',resistor:'مقاومت جریان را محدود می‌کند و در تقسیم ولتاژ نقش دارد. واحد آن اهم (Ω) است. برای اندازه‌گیری مقاومت، برق مدار را قطع و خازن‌ها را تخلیه کن.',capacitor:'خازن بار الکتریکی را ذخیره و نوسان ولتاژ را صاف می‌کند. ظرفیت با فاراد و معمولاً میکروفاراد یا نانوفاراد سنجیده می‌شود. خازن معیوب می‌تواند باعث شورت یا ناپایداری شود.',diode:'دیود جریان را عمدتاً در یک جهت عبور می‌دهد. در حالت Diode Test مولتی‌متر، افت ولتاژ دو جهت را مقایسه کن؛ مقدار دقیق به نوع قطعه و مدار وابسته است.',short:'برای بررسی شورت: باتری و شارژر را جدا کن؛ مقاومت به زمین یا حالت Diode را فقط با برق قطع بررسی کن. منبع تغذیه محدودشده و تزریق ولتاژ فقط با دانش و ولتاژ مجاز همان ریل انجام شود؛ هرگز ولتاژ دلخواه تزریق نکن.'};
+function showLesson(){document.getElementById('lessonText').textContent=lessons[document.getElementById('lesson').value]}
+function calculate(){const v=Number(document.getElementById('voltage').value),r=Number(document.getElementById('resistance').value);document.getElementById('calcResult').textContent=(!Number.isFinite(v)||!Number.isFinite(r)||r<=0)?'ولتاژ و مقاومت معتبر وارد کن.': 'جریان: '+(v/r).toPrecision(5)+' آمپر ('+(v/r*1000).toPrecision(5)+' میلی‌آمپر)'}
+function saveRecord(){const m=document.getElementById('recordModel').value.trim(),i=document.getElementById('recordIssue').value.trim();if(!m||!i)return alert('مدل و شرح تعمیر را بنویس.');const a=JSON.parse(localStorage.getItem('mme-records')||'[]');a.unshift({m,i,d:new Date().toLocaleDateString('fa-AF')});localStorage.setItem('mme-records',JSON.stringify(a));document.getElementById('recordModel').value='';document.getElementById('recordIssue').value='';renderRecords()}
+function renderRecords(){const a=JSON.parse(localStorage.getItem('mme-records')||'[]');document.getElementById('recordList').textContent=a.length?a.map(x=>x.d+' | '+x.m+'\n'+x.i).join('\n\n'):'هنوز یادداشتی ثبت نشده است.'}
+</script></body></html>
