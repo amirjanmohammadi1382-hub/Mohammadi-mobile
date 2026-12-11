@@ -55,7 +55,8 @@ export default {
       const result = await env.AI.run(TEXT_MODEL, {
         messages: [{role:"system",content:SYSTEMS[persona]},...prepared],
         max_tokens:1200,
-        temperature:0.3
+        temperature:0.3,
+        chat_template_kwargs:{enable_thinking:false}
       });
       const reply = typeof result === "string" ? result : (result.response || result.output_text || result.result || "");
       if (!reply) throw new Error("مدل پاسخ متنی برنگرداند.");
