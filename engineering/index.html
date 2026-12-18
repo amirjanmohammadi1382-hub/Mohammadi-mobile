@@ -89,5 +89,7 @@ sound:'با هدفون و قطعه سالم مقایسه کن؛ توری، فل�
 network:'سیم‌کارت سالم و تنظیمات را بررسی کن؛ IMEI و Baseband را فقط از تنظیمات قانونی دستگاه ببین؛ کانکتور آنتن و کابل کواکسیال و سپس مسیر RF را طبق نقشه بررسی کن.'
 };
 function showFault(){document.getElementById('faultText').textContent=faultData[document.getElementById('faultSelect').value]}
-document.getElementById('modelQuery').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchModel()}});\ndocument.getElementById('modelSearchBtn').addEventListener('click',()=>searchModel());\nif('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+document.getElementById('modelQuery').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchModel()}});
+document.getElementById('modelSearchBtn').addEventListener('click',()=>searchModel());
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script></body></html>
